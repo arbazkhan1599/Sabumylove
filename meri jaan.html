@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>For My Forever ❤️</title>
+    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&family=Poppins:wght@300;600&display=swap" rel="stylesheet">
+    <style>
+        * { box-sizing: border-box; }
+        body {
+            margin: 0; padding: 0;
+            display: flex; justify-content: center; align-items: center;
+            min-height: 100vh;
+            background: radial-gradient(circle, #ffdde1, #ee9ca7);
+            font-family: 'Poppins', sans-serif; overflow: hidden;
+            flex-direction: column;
+        }
+
+        /* Countdown Style */
+        #timer-display {
+            background: rgba(255, 255, 255, 0.4);
+            padding: 10px 20px; border-radius: 20px;
+            margin-bottom: 15px; color: #d63384; font-weight: bold;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+        }
+
+        /* Floating Hearts */
+        .heart {
+            position: absolute; color: rgba(255, 105, 180, 0.4);
+            animation: float 4s infinite linear; font-size: 20px; pointer-events: none;
+        }
+        @keyframes float {
+            0% { transform: translateY(100vh); opacity: 1; }
+            100% { transform: translateY(-10vh); opacity: 0; }
+        }
+
+        /* Slideshow */
+        #slideshow-section { text-align: center; width: 90%; max-width: 450px; z-index: 10; }
+        .slide-container {
+            background: rgba(255, 255, 255, 0.3); backdrop-filter: blur(10px);
+            padding: 20px; border-radius: 20px; border: 1px solid rgba(255,255,255,0.4);
+        }
+        .mySlides { display: none; animation: fade 1.5s; }
+        @keyframes fade { from {opacity: .4} to {opacity: 1} }
+        .slide-image { width: 100%; height: 400px; object-fit: cover; border-radius: 15px; border: 4px solid white; }
+        .caption-text { color: #d63384; font-size: 16px; font-weight: 600; padding-top: 15px; }
+
+        /* Proposal Section */
+        #proposal-section {
+            display: none; text-align: center; background: rgba(255, 255, 255, 0.5);
+            backdrop-filter: blur(10px); padding: 40px; border-radius: 20px;
+            width: 90%; max-width: 400px; z-index: 100;
+        }
+        .question { font-family: 'Dancing Script', cursive; font-size: 35px; color: #d63384; }
+        .btn-group { position: relative; height: 100px; margin-top: 20px; }
+        
+        .btn {
+            padding: 12px 30px; font-size: 18px; font-weight: bold;
+            border-radius: 30px; border: none; cursor: pointer; transition: 0.2s;
+        }
+        #yes-btn { background-color: #4CAF50; color: white; position: relative; z-index: 101; }
+        #no-btn { 
+            background-color: #f44336; color: white; 
+            position: absolute; left: 50%; transform: translateX(20px);
+        }
+
+        #go-to-propose {
+            display: none; margin-top: 20px; padding: 10px 25px;
+            background: #d63384; color: white; border: none; border-radius: 20px; cursor: pointer;
+        }
+    </style>
+</head>
+<body onclick="startMusic()">
+
+    <audio id="bgMusic" loop>
+        <source src="music.mp3" type="audio/mpeg">
+    </audio>
+
+    <div id="timer-display">Loading Memories...</div>
+
+    <div id="slideshow-section">
+        <div class="slide-container">
+            <div class="mySlides"><img src="photo1.jpeg" class="slide-image"><p class="caption-text">My love, jab main tumhari yeh smile dekhta hoon na 🧐, mera din ban jata hai😘.</p></div>
+            <div class="mySlides"><img src="photo2.jpeg" class="slide-image"><p class="caption-text">Tumhare saath bitaya kuch pal mere liye ek special memory ban gayi hai mujhe ye memory ko aur bhi badana hai 💖😘.</p></div>
+            <div class="mySlides"><img src="photo3.jpeg" class="slide-image"><p class="caption-text">Tumhari aankhon mein mujhe apni puri duniya dikhti hai💖😘.</p></div>
+            <div class="mySlides"><img src="photo4.jpeg" class="slide-image"><p class="caption-text">Tumhari tasveer zaroor hai mere paas Magar uski koi zaroorat nahi kyuki tumhare khoobsurat 🧐chehre ko hamne Aankho mee basa rakha hai 💖😘.</p></div>
+            <div class="mySlides"><img src="photo5.jpeg" class="slide-image"><p class="caption-text">Mujhe tumhari hansi, tumhari baatein aur tumhara gussa... sabse ishq hogya hai jaan 💖😘</p></div>
+            <div class="mySlides"><img src="photo6.jpeg" class="slide-image"><p class="caption-text">Ek tamana thi jho hasrat ban gayi Kabhi dosti thi Ab mohabbat bun gayi Kuch is tarha shamil hue tum Zindagi main🧐 tumhe sochte rehna meri adat ban gayi💖 .</p></div>
+            <div class="mySlides"><img src="photo7.jpeg" class="slide-image"><p class="caption-text">Kaash Aapki Surat Itni Pyaari Na Hoti; Kaash Aapse Mulakat Hamaari Na Hoti; Sapno Mein Hi Dekh Lete Hum Aapko; To Aaj Milni Ki Itni Bekarari Na Hoti 😂😘🥰.</p></div>
+            <div class="mySlides"><img src="photo8.jpeg" class="slide-image"><p class="caption-text">Zindagi ki kitab mein sabse khoobsurat panna wahi tha jahan pehli baar aapka mera raabta hua tha Meri bukko🙈💖😘</p></div>
+            <div class="mySlides"><img src="photo9.jpeg" class="slide-image"><p class="caption-text">aapki ek musurahat par meri puri kaynat qurbaan hai sabu tumhare saath bitaye har pal mein hai 💖😘</p></div>
+            <div class="mySlides"><img src="photo10.jpeg" class="slide-image"><p class="caption-text">Rahane do in zulfon ko Apne chehre per yun hi  yah Chand badal mein jyada hasin lagta hai😘🧐😘</p></div>
+		<div class="mySlides"><img src="photo11.jpeg" class="slide-image"><p class="caption-text">Aaj ka din utna hi khoobsurat ho jitni tum ho. Meri zindagi mein aane ke liye shukriya. I promise to make your every day special💖😘</p></div>
+		<div class="mySlides"><img src="photo12.jpeg" class="slide-image"><p class="caption-text">Jo Ji Bhar baithe dekhne usse to Sham kya  ek umra bhi kam lagti Hai vah itni khubsurat Hai ke uske aage  duniya ki har khubsurat chiz bharam lagti hai.😘🥰 </p></div>
+		<div class="mySlides"><img src="photo13.jpeg" class="slide-image"><p class="caption-text">Tumhare khyalon ka koi hisab nahin mere khyalon Mein behisaab ho tum😘🥰 </p></div>
+		<div class="mySlides"><img src="photo14.jpeg" class="slide-image"><p class="caption-text">Lazmi To nahin ki Main tumhen apni aankhon Se Hi dekhun💖 tumhari yad ka aana tumhare Didar Se Kam nahin Meri sohni😘</p></div>
+
+
+
+
+        </div>
+        <button id="go-to-propose" onclick="showProposal()">Click for Surprise 🎁</button>
+    </div>
+
+    <div id="proposal-section">
+        <h1 class="question">Will you be mine forever😘?</h1>
+        <div class="btn-group">
+            <button class="btn" id="Yes-btn" onclick="sayYes()">Haan! ❤️😘</button>
+            <button class="btn" id="No-btn" onmouseover="moveNo()" onclick="moveNo()" onclick="moveNo()">Naa!👀👀 </button>
+        </div>
+    </div>
+
+    <script>
+        // --- Countdown Logic ---
+        const bday = new Date("March 4, 2026 00:00:00").getTime(); // Apni date yahan badlein
+        setInterval(() => {
+            const now = new Date().getTime();
+            const d = bday - now;
+            const days = Math.floor(d / (1000 * 60 * 60 * 24));
+            const hrs = Math.floor((d % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+            const mins = Math.floor((d % (1000 * 60 * 60)) / (1000 * 60));
+            const secs = Math.floor((d % (1000 * 60)) / 1000);
+            document.getElementById("timer-display").innerHTML = `Birthday Coming 🎁🎂in: ${days}d ${hrs}h ${mins}m ${secs}s`;
+        }, 1000);
+
+        // --- Slideshow Logic (10 Seconds per slide) ---
+        let slideIdx = 0;
+        function showSlides() {
+            let slides = document.getElementsByClassName("mySlides");
+            for (let i = 0; i < slides.length; i++) { slides[i].style.display = "none"; }
+            slideIdx++;
+            if (slideIdx > slides.length) {
+                document.getElementById("go-to-propose").style.display = "inline-block";
+                slides[slides.length-1].style.display = "block";
+                return;
+            }
+            slides[slideIdx-1].style.display = "block";
+            setTimeout(showSlides, 10000); // 10000ms = 10 Seconds
+        }
+        showSlides();
+
+        // --- Proposal Logic ---
+        function showProposal() {
+            document.getElementById("slideshow-section").style.display = "none";
+            document.getElementById("timer-display").style.display = "none";
+            document.getElementById("proposal-section").style.display = "block";
+        }
+
+        function moveNo() {
+            const btn = document.getElementById("no-btn");
+            // Screen se thoda andar hi move karega taaki gayab na ho jaye
+            const x = Math.random() * (window.innerWidth - btn.offsetWidth - 20);
+            const y = Math.random() * (window.innerHeight - btn.offsetHeight - 20);
+            btn.style.position = "fixed";
+            btn.style.left = x + "px";
+            btn.style.top = y + "px";
+        }
+
+        function sayYes() {
+            alert("I Love You Meri Jaan😍 ! ❤️🤪");
+            document.body.innerHTML = "<h1 style='color:white; text-align:center; margin-top:40vh;'>Yayyy! I knew it🙈! 💖✨</h1>";
+            setInterval(createHeart, 100);
+        }
+
+        function startMusic() { document.getElementById("bgMusic").play(); }
+
+        function createHeart() {
+            const h = document.createElement('div');
+            h.classList.add('heart'); h.innerHTML = '❤️😘';
+            h.style.left = Math.random() * 100 + 'vw';
+            document.body.appendChild(h);
+            setTimeout(() => h.remove(), 4000);
+        }
+        setInterval(createHeart, 800);
+    </script>
+</body>
+</html>
